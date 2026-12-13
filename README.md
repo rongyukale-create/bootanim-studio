@@ -85,7 +85,7 @@ sh build_share.sh
 
 ## 已知限制
 
-- **只在作者自己的机型上实测过**（Xiaomi / Android 17 / KernelSU 3.0），其他 ROM 的 `bootanimation` 实现可能不同
+- **只在作者自己的机型上实测过**（Xiaomi / Android 17 / SUKiSU 3.0），其他 ROM 的 `bootanimation` 实现可能不同
 - 部分 ROM 的开机动画解码库只支持 PNG，视频帧质量/体积需要权衡
 - 动画建议控制在 20MB 以内（`bootanimation` 会整包读入内存）
 
