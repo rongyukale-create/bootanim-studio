@@ -1,0 +1,6 @@
+id=bootanim_studio
+name=开机动画工作台
+version=v1.3.1
+versionCode=7
+author=Maple Code
+description=在 WebUI 里把 MP4 转成开机动画：截取片段、调帧率/分辨率/画质，自动打包 desc.txt，支持备份与恢复原厂。已适配 SukiSU 的 exec 接口、修复 SELinux 权限问题；v1.3.1 起生成/切换/恢复都会立即同步到系统，无需等待重启。

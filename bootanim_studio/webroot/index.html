@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<title>开机动画工作台</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-title">开机动画工作台</div>
+    <div class="hero-sub" id="modInfo">读取模块信息…</div>
+  </header>
+
+  <section class="card">
+    <div class="card-head"><i class="dot"></i>当前状态<span class="tag" id="stateTag">—</span></div>
+    <div class="kv" id="statusKv">读取中…</div>
+    <div class="row">
+      <button class="btn ghost" id="refreshBtn" type="button">刷新</button>
+      <button class="btn ghost" id="logBtn" type="button">查看挂载日志</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><i class="step">1</i>选择视频</div>
+    <input id="fileInput" type="file" accept="video/*" hidden />
+    <button class="btn primary" id="pickBtn" type="button">选择 MP4 视频</button>
+    <div class="hint" id="fileHint">视频只在本机由 WebUI 解码，不会上传。</div>
+    <video id="video" class="video" playsinline muted preload="auto"></video>
+
+    <details class="adv">
+      <summary>文件选择器打不开？用路径载入</summary>
+      <div class="row">
+        <input class="text" id="pathInput" type="text" placeholder="/sdcard/Download/demo.mp4" />
+        <button class="btn ghost" id="pathBtn" type="button">载入</button>
+      </div>
+      <div class="hint">路径模式走 shell 分块读取，视频建议 20MB 以内。</div>
+    </details>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><i class="step">2</i>转换参数</div>
+
+    <div class="field">
+      <label for="start">起始位置<b id="startVal">0.0 s</b></label>
+      <input type="range" id="start" min="0" max="10" step="0.1" value="0" />
+    </div>
+    <div class="field">
+      <label for="dur">片段时长<b id="durVal">6.0 s</b></label>
+      <input type="range" id="dur" min="0.5" max="30" step="0.5" value="6" />
+    </div>
+    <div class="field">
+      <label for="fps">帧率<b id="fpsVal">12 fps</b></label>
+      <input type="range" id="fps" min="5" max="30" step="1" value="12" />
+    </div>
+    <div class="field">
+      <label for="res">分辨率</label>
+      <select id="res">
+        <option value="device">跟随屏幕（默认）</option>
+        <option value="720">轻量 720p</option>
+        <option value="full">物理全分辨率</option>
+        <option value="custom">自定义…</option>
+      </select>
+    </div>
+    <div class="field" id="customResField" hidden>
+      <label>自定义尺寸（宽 × 高）</label>
+      <div class="row">
+        <input class="text" id="cw" type="number" min="240" max="2160" step="2" value="1080" />
+        <input class="text" id="ch" type="number" min="240" max="3840" step="2" value="2400" />
+      </div>
+    </div>
+    <div class="field">
+      <label for="fit">画面填充</label>
+      <select id="fit">
+        <option value="contain">完整显示（留黑边）</option>
+        <option value="cover">铺满屏幕（裁切）</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="quality">画质<b id="qVal">80</b></label>
+      <input type="range" id="quality" min="50" max="95" step="1" value="80" />
+    </div>
+    <label class="check"><input type="checkbox" id="loop" /> 循环播放（部分机型支持）</label>
+    <div class="hint" id="estimate">—</div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><i class="step">3</i>生成并应用</div>
+    <button class="btn primary big" id="buildBtn" type="button" disabled>生成并应用</button>
+    <div class="bar"><div class="bar-fill" id="bar"></div></div>
+    <div class="log" id="logBox"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><i class="step">4</i>备份与还原</div>
+    <button class="btn ghost" id="restoreBtn" type="button">恢复原厂动画</button>
+    <div class="hint">已保存的动画（点“应用”即设为开机动画）：</div>
+    <div class="list" id="savedList"></div>
+  </section>
+
+  <footer class="foot">
+    <p>生成完成后在 SukiSU 里做一次「软重启」才会加载新动画；本机是越狱模式，<b>绝对不要硬重启</b>（会丢 root）。开机时 post-fs-data.sh 会把文件 bind 挂载到 /product/media/bootanimation.zip，不修改任何真实分区。</p>
+    <p>Android 的 bootanimation 只认 zip 里的 PNG/JPG 帧 + desc.txt，不能直接播 MP4，所以这里在手机上逐帧转成 JPEG 再打包。</p>
+  </footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
